@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Cards ────────────────────────────────────────────── */
+.glass, .glass-light {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ── Background Overrides ─────────────────────────────── */
+.bg-aurora { background-color: #f8fafc; }
+.orb { display: none; }
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn-primary {
+  background: #f97316; /* Brand orange */
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+.btn-primary:hover { background: #ea580c; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: #64748b;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+
+/* Status Action Buttons */
+.btn-emerald {
+  background: #10b981; color: #fff; font-weight: 600; border-radius: 10px; padding: 10px 20px; transition: all 0.2s;
+}
+.btn-emerald:hover { background: #059669; }
+.btn-violet {
+  background: #f1f5f9; color: #475569; font-weight: 600; border-radius: 10px; padding: 10px 20px; transition: all 0.2s;
+}
+.btn-violet:hover { background: #e2e8f0; color: #0f172a; }
+
+/* ── Input ────────────────────────────────────────────── */
+.input-dark {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.input-dark::placeholder { color: #94a3b8; }
+.input-dark:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+
+/* ── Badges ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge-emerald { background: #d1fae5; color: #059669; }
+.badge-rose    { background: #ffe4e6; color: #e11d48; }
+.badge-amber   { background: #fef3c7; color: #d97706; }
+.badge-cyan    { background: #e0f2fe; color: #0284c7; }
+.badge-violet  { background: #ede9fe; color: #7c3aed; }
+.badge-slate   { background: #f1f5f9; color: #475569; }
+
+/* ── Toggle switch ────────────────────────────────────── */
+.toggle { position: relative; display: inline-flex; width: 44px; height: 24px; cursor: pointer; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: #cbd5e1; border-radius: 24px; transition: 0.3s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute; width: 20px; height: 20px;
+  left: 2px; bottom: 2px; background: #ffffff; border-radius: 50%; transition: 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.toggle input:checked + .toggle-slider { background: #10b981; }
+.toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+/* ── Divider ──────────────────────────────────────────── */
+.divider { height: 1px; background: #f1f5f9; margin: 16px 0; }
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes progress { from { width: 0%; } to { width: 100%; } }
+
+.animate-fade-in  { animation: fadeIn  0.3s ease forwards; }
+.animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ── Menu item card ───────────────────────────────────── */
+.menu-item-card {
+  transition: all 0.2s ease;
+}
+.menu-item-card:hover:not(.out-of-stock) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-color: #f97316;
+}
+.out-of-stock { opacity: 0.5; filter: grayscale(100%); cursor: not-allowed; }
+
+/* ── Kanban card ──────────────────────────────────────── */
+.kanban-card { transition: all 0.2s; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.kanban-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
